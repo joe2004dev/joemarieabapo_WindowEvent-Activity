@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pac-Man Quest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="pacman-loader"></div>
+        <div class="loading-text">Loading your quest...</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+    <div id="progress-text">0%</div>
+
+    <!-- Fixed HUD -->
+    <div id="hud">
+        <h3>👾 HUD</h3>
+        <div class="hud-item">
+            <span class="hud-label">WIDTH:</span>
+            <span class="hud-value" id="hud-width">--</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">HEIGHT:</span>
+            <span class="hud-value" id="hud-height">--</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">DEVICE:</span>
+            <span class="hud-value" id="hud-device">--</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="pacman-hero">🟡</div>
+            <h1>START QUEST</h1>
+            <p>Navigate through the maze and collect all pellets!</p>
+            <a href="#level-1" class="cta-button">PLAY</a>
+        </div>
+        <div class="scroll-hint">▼ SCROLL TO PLAY ▼</div>
+    </section>
+
+    <!-- Level 1 -->
+    <section id="level-1" class="level locked">
+        <div class="container">
+            <div class="level-header">
+                <span class="ghost">👻</span>
+                <h2>LEVEL 1 - THE BEGINNING</h2>
+                <span class="ghost">👻</span>
+            </div>
+            <div class="level-grid">
+                <div class="level-card level-1">
+                    <span class="level-icon">🟡</span>
+                    <h2>First Pellets</h2>
+                    <p>Collect your first pellets and learn the maze basics.</p>
+                </div>
+                <div class="level-card level-1">
+                    <span class="level-icon">🍒</span>
+                    <h2>Cherry Power</h2>
+                    <p>Grab the cherry to gain temporary ghost-eating power!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Level 2 -->
+    <section id="level-2" class="level locked">
+        <div class="container">
+            <div class="level-header">
+                <span class="ghost">👻</span>
+                <h2>LEVEL 2 - BLUE GHOST</h2>
+                <span class="ghost">👻</span>
+            </div>
+            <div class="level-grid">
+                <div class="level-card level-2">
+                    <span class="level-icon">🔵</span>
+                    <h2>Inky</h2>
+                    <p>Beware the blue ghost - he attacks from behind!</p>
+                </div>
+                <div class="level-card level-2">
+                    <span class="level-icon">🟡</span>
+                    <h2>Power Pellet</h2>
+                    <p>Eat the power pellet to turn ghosts vulnerable!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Level 3 -->
+    <section id="level-3" class="level locked">
+        <div class="container">
+            <div class="level-header">
+                <span class="ghost">👻</span>
+                <h2>LEVEL 3 - PINK GHOST</h2>
+                <span class="ghost">👻</span>
+            </div>
+            <div class="level-grid">
+                <div class="level-card level-3">
+                    <span class="level-icon">🔴</span>
+                    <h2>Blinky</h2>
+                    <p>The red ghost is always chasing you!</p>
+                </div>
+                <div class="level-card level-3">
+                    <span class="level-icon">🟠</span>
+                    <h2>Clyde</h2>
+                    <p>Orange ghost runs away when scared!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Level 4 -->
+    <section id="level-4" class="level locked">
+        <div class="container">
+            <div class="level-header">
+                <span class="ghost">👻</span>
+                <h2>LEVEL 4 - SPEED UP</h2>
+                <span class="ghost">👻</span>
+            </div>
+            <div class="level-grid">
+                <div class="level-card level-4">
+                    <span class="level-icon">🏃</span>
+                    <h2>Fast Forward</h2>
+                    <p>The game speeds up - move faster!</p>
+                </div>
+                <div class="level-card level-4">
+                    <span class="level-icon">⭐</span>
+                    <h2>Star Bonus</h2>
+                    <p>Collect stars for extra points!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Level 5 -->
+    <section id="level-5" class="level locked">
+        <div class="container">
+            <div class="level-header">
+                <span class="ghost">👻</span>
+                <h2>LEVEL 5 - FINAL STAGE</h2>
+                <span class="ghost">👻</span>
+            </div>
+            <div class="level-grid">
+                <div class="level-card level-5">
+                    <span class="level-icon">👑</span>
+                    <h2>High Score</h2>
+                    <p>Beat the high score and become the champion!</p>
+                </div>
+                <div class="level-card level-5">
+                    <span class="level-icon">🏆</span>
+                    <h2>Victory!</h2>
+                    <p>Clear all levels and win the game!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boss Section -->
+    <section id="boss">
+        <div class="boss-warning">⚠️ BOSS APPROACHING!</div>
+        <div class="container">
+            <div class="boss-ghost">👿</div>
+            <h2>THE EVIL GHOST</h2>
+            <p>The ultimate boss ghost awaits! Eat all power pellets and defeat the boss!</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

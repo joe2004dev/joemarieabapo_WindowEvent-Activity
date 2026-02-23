@@ -1,0 +1,502 @@
+/* ========== RESET & BASE ========== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0a0a1a;
+    --bg-card: #1a1a3a;
+    --primary: #ffff00;
+    --secondary: #00ffff;
+    --danger: #ff0000;
+    --success: #00ff00;
+    --text: #ffffff;
+    --text-muted: #aaaaff;
+    --pacman-yellow: #ffd700;
+    --ghost-red: #ff0000;
+    --ghost-pink: #ffb8ff;
+    --ghost-cyan: #00ffff;
+    --ghost-orange: #ffb852;
+}
+
+html {
+    scroll-behavior: smooth;
+    touch-action: pan-y;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 300vh;
+    overflow-x: hidden;
+}
+
+/* ========== LOADING OVERLAY ========== */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #1a0a2a 0%, #0a0a1a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.8s ease-out;
+}
+
+#loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pacman-loader {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.pacman-loader::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: pacman 0.5s linear infinite;
+}
+
+.pacman-loader::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 15px solid var(--bg-dark);
+    transform: translate(50%, -50%);
+    animation: chompy 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes pacman {
+    0% { transform: rotate(0deg); }
+    90% { transform: rotate(0deg); }
+    100% { transform: rotate(45deg); }
+}
+
+@keyframes chompy {
+    0% { border-left: 20px solid var(--bg-dark); }
+    100% { border-left: 10px solid var(--bg-dark); }
+}
+
+.loading-text {
+    font-size: 1rem;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ========== PROGRESS BAR ========== */
+#progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #000;
+    z-index: 1000;
+    border-bottom: 2px solid var(--secondary);
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    box-shadow: 0 0 10px var(--primary);
+    transition: width 0.15s ease-out;
+}
+
+#progress-text {
+    position: fixed;
+    top: 14px;
+    right: 20px;
+    font-size: 0.6rem;
+    color: var(--primary);
+    z-index: 1001;
+    text-shadow: 0 0 5px var(--primary);
+}
+
+/* ========== FIXED HUD ========== */
+#hud {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    touch-action: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    background: rgba(0, 0, 50, 0.9);
+    border: 2px solid var(--secondary);
+    border-radius: 4px;
+    padding: 10px 15px;
+    z-index: 1000;
+    min-width: 150px;
+}
+
+#hud h3 {
+    font-size: 0.6rem;
+    color: var(--secondary);
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--secondary);
+    padding-bottom: 5px;
+}
+
+.hud-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+    font-size: 0.5rem;
+}
+
+.hud-label {
+    color: var(--text-muted);
+}
+
+.hud-value {
+    color: var(--success);
+}
+
+/* ========== SECTIONS ========== */
+section {
+    min-height: 100vh;
+    padding: 80px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ========== HERO SECTION ========== */
+#hero {
+    background: 
+        linear-gradient(180deg, #000 0%, #0a0a1a 50%, #0a0a1a 100%),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 40px,
+            rgba(0, 0, 255, 0.1) 40px,
+            rgba(0, 0, 255, 0.1) 42px
+        );
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#hero::before {
+    content: '▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    color: rgba(0, 0, 255, 0.05);
+    white-space: nowrap;
+    letter-spacing: 20px;
+}
+
+.pacman-hero {
+    font-size: 5rem;
+    margin-bottom: 30px;
+    animation: bounce 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px var(--primary));
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+#hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    text-shadow: 0 0 20px var(--primary), 4px 4px 0 #000;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+#hero p {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: #000;
+    background: var(--primary);
+    border: 4px solid #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 20px var(--primary);
+}
+
+.cta-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px var(--primary);
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 1s infinite;
+    color: var(--secondary);
+    font-size: 0.6rem;
+}
+
+/* ========== LEVEL SECTIONS ========== */
+.level {
+    background: var(--bg-dark);
+    border-top: 4px solid var(--secondary);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.level.locked {
+    opacity: 0.4;
+    filter: grayscale(1) brightness(0.4);
+    pointer-events: none;
+}
+
+.level.unlocked {
+    opacity: 1;
+    filter: none;
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.level-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.level-header h2 {
+    font-size: 1rem;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+}
+
+.ghost {
+    font-size: 2rem;
+    animation: float 1.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.level-card {
+    background: var(--bg-card);
+    border-radius: 4px;
+    padding: 25px;
+    border: 2px solid var(--secondary);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.level-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px var(--secondary);
+}
+
+.level-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.level h2 {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.level-1 h2 { color: var(--primary); }
+.level-2 h2 { color: var(--ghost-cyan); }
+.level-3 h2 { color: var(--ghost-red); }
+.level-4 h2 { color: var(--ghost-orange); }
+.level-5 h2 { color: var(--success); }
+
+.level p {
+    color: var(--text-muted);
+    font-size: 0.5rem;
+    line-height: 1.8;
+}
+
+/* ========== BOSS SECTION ========== */
+#boss {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, #2a0a0a 100%);
+    text-align: center;
+    position: relative;
+    border-top: 4px solid var(--danger);
+}
+
+.boss-warning {
+    position: fixed;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--danger);
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 0.8rem;
+    z-index: 999;
+    opacity: 0;
+    transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+    box-shadow: 0 0 30px var(--danger);
+    animation: warningPulse 0.5s ease-in-out infinite;
+}
+
+.boss-warning.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+@keyframes warningPulse {
+    0%, 100% { box-shadow: 0 0 20px var(--danger); }
+    50% { box-shadow: 0 0 50px var(--danger); }
+}
+
+#boss h2 {
+    font-size: 1.5rem;
+    color: var(--danger);
+    text-shadow: 0 0 20px var(--danger);
+    margin-bottom: 20px;
+}
+
+#boss p {
+    color: var(--text-muted);
+    font-size: 0.6rem;
+    max-width: 500px;
+}
+
+.boss-ghost {
+    font-size: 6rem;
+    margin: 30px 0;
+    filter: drop-shadow(0 0 30px var(--danger));
+    animation: bossFloat 2s ease-in-out infinite;
+}
+
+@keyframes bossFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.1); }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+    .level-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    #hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .pacman-hero {
+        font-size: 3rem;
+    }
+
+    .level-header h2 {
+        font-size: 0.7rem;
+    }
+
+    .level-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+
+    .level h2 {
+        font-size: 0.7rem;
+    }
+
+    #boss h2 {
+        font-size: 1rem;
+    }
+
+    .boss-ghost {
+        font-size: 4rem;
+    }
+
+    .boss-warning {
+        font-size: 0.6rem;
+        padding: 10px 20px;
+        top: 70px;
+        width: 90%;
+    }
+
+    #progress-text {
+        display: none;
+    }
+}
+
